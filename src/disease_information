@@ -1,0 +1,111 @@
+"""Static knowledge base: plain-language info for each class the model can predict.
+
+This is general educational information, not a substitute for advice from a local
+agricultural extension office. Follow product labels and local regulations for any treatment.
+"""
+
+DISEASE_INFO = {
+    "potato leaf": {
+        "plant": "Potato", "condition": "Healthy leaf", "healthy": True, "severity": "None",
+        "description": "The leaf shows no visible signs of disease.",
+        "symptoms": ["Uniform green colour", "No spots, lesions or mould"],
+        "treatment": ["No treatment needed."],
+        "prevention": ["Rotate crops every 2-3 years", "Use certified disease-free seed tubers",
+                       "Water at the base of plants, not over the leaves"],
+    },
+    "potato early blight": {
+        "plant": "Potato", "condition": "Early blight (Alternaria solani)", "healthy": False, "severity": "Moderate",
+        "description": "A fungal disease that mostly starts on older, lower leaves and reduces yield as it spreads upward.",
+        "symptoms": ["Dark brown spots with concentric 'target' rings", "Yellow tissue around the spots",
+                     "Older leaves drop early"],
+        "treatment": ["Remove and destroy badly infected leaves",
+                      "Apply a registered protectant fungicide (e.g. chlorothalonil, mancozeb or copper-based) as per label",
+                      "Keep plants well fed - stressed plants are more susceptible"],
+        "prevention": ["Rotate crops", "Avoid overhead irrigation", "Clear crop debris after harvest"],
+    },
+    "potato late blight": {
+        "plant": "Potato", "condition": "Late blight (Phytophthora infestans)", "healthy": False, "severity": "Severe",
+        "description": "A fast-spreading disease in cool, wet weather that can destroy a crop within days.",
+        "symptoms": ["Water-soaked, dark patches that turn brown-black", "White fuzzy growth under leaves in humid air",
+                     "Brown rot on tubers"],
+        "treatment": ["Act immediately: remove and bag infected plants",
+                      "Use a registered late-blight fungicide as per label and local advice",
+                      "Do not compost infected material"],
+        "prevention": ["Plant certified seed", "Destroy volunteer plants and cull piles",
+                       "Hill soil well to protect tubers", "Improve air flow between plants"],
+    },
+    "tomato leaf": {
+        "plant": "Tomato", "condition": "Healthy leaf", "healthy": True, "severity": "None",
+        "description": "The leaf shows no visible signs of disease.",
+        "symptoms": ["Uniform green colour", "No spots, lesions or mould"],
+        "treatment": ["No treatment needed."],
+        "prevention": ["Stake or cage plants for air flow", "Water at soil level", "Rotate beds each season"],
+    },
+    "tomato early blight": {
+        "plant": "Tomato", "condition": "Early blight (Alternaria solani)", "healthy": False, "severity": "Moderate",
+        "description": "A common fungal disease that begins on lower leaves and can also affect stems and fruit.",
+        "symptoms": ["Brown spots with concentric rings and a yellow halo", "Lower leaves yellow and fall",
+                     "Dark, sunken lesions near the fruit stem"],
+        "treatment": ["Prune and discard infected lower leaves", "Apply a registered fungicide as per label",
+                      "Mulch to stop soil splashing onto leaves"],
+        "prevention": ["Rotate away from tomato/potato for 2-3 years", "Water at the base", "Space plants for ventilation"],
+    },
+    "tomato late blight": {
+        "plant": "Tomato", "condition": "Late blight (Phytophthora infestans)", "healthy": False, "severity": "Severe",
+        "description": "An aggressive disease favoured by cool, humid conditions; it spreads quickly to leaves, stems and fruit.",
+        "symptoms": ["Large greasy grey-green blotches that turn brown", "White mould on leaf undersides in humid weather",
+                     "Firm brown patches on fruit"],
+        "treatment": ["Remove and destroy infected plants promptly", "Use a registered fungicide as per label and local advice",
+                      "Do not compost infected material"],
+        "prevention": ["Use resistant varieties where available", "Avoid wet foliage", "Keep tomatoes away from infected potatoes"],
+    },
+    "tomato leaf mold": {
+        "plant": "Tomato", "condition": "Leaf mould (Passalora fulva)", "healthy": False, "severity": "Moderate",
+        "description": "A fungal disease common in humid, poorly ventilated spaces such as greenhouses.",
+        "symptoms": ["Pale green-yellow patches on upper leaf surface", "Olive-green to grey velvety mould underneath",
+                     "Leaves curl, wither and drop"],
+        "treatment": ["Lower humidity and increase ventilation", "Remove affected leaves",
+                      "Apply a registered fungicide as per label if severe"],
+        "prevention": ["Resistant varieties", "Keep foliage dry", "Space plants and prune for air flow"],
+    },
+    "corn leaf": {
+        "plant": "Corn (maize)", "condition": "Healthy leaf", "healthy": True, "severity": "None",
+        "description": "The leaf shows no visible signs of disease.",
+        "symptoms": ["Uniform green colour", "No lesions or pustules"],
+        "treatment": ["No treatment needed."],
+        "prevention": ["Rotate crops", "Choose resistant hybrids", "Manage crop residue"],
+    },
+    "corn gray leaf spot": {
+        "plant": "Corn (maize)", "condition": "Gray leaf spot (Cercospora zeae-maydis)", "healthy": False, "severity": "Moderate to severe",
+        "description": "A fungal disease that survives in crop residue and thrives in warm, humid weather.",
+        "symptoms": ["Narrow rectangular tan-to-grey lesions that follow leaf veins", "Lesions merge and kill large leaf areas"],
+        "treatment": ["Apply a registered fungicide around tasseling if disease pressure is high", "Follow label and local advice"],
+        "prevention": ["Rotate away from corn", "Till or bury residue", "Plant resistant hybrids"],
+    },
+    "corn northern leaf blight": {
+        "plant": "Corn (maize)", "condition": "Northern leaf blight (Exserohilum turcicum)", "healthy": False, "severity": "Moderate to severe",
+        "description": "A fungal disease favoured by moderate temperatures and long periods of leaf wetness.",
+        "symptoms": ["Long cigar-shaped grey-green to tan lesions (2.5-15 cm)", "Lesions can cover whole leaves in bad cases"],
+        "treatment": ["Apply a registered fungicide early if disease reaches upper leaves before silking", "Follow label"],
+        "prevention": ["Plant resistant hybrids", "Rotate crops", "Bury infected residue"],
+    },
+    "corn rust": {
+        "plant": "Corn (maize)", "condition": "Common rust (Puccinia sorghi)", "healthy": False, "severity": "Mild to moderate",
+        "description": "A fungal disease spread by wind-borne spores; usually worst in cool, humid weather.",
+        "symptoms": ["Small powdery cinnamon-brown pustules on both leaf surfaces", "Pustules turn dark as the season ends"],
+        "treatment": ["Often tolerated at low levels", "Apply a registered fungicide if pustules appear early and spread"],
+        "prevention": ["Resistant hybrids", "Plant early", "Monitor fields regularly"],
+    },
+}
+
+_FALLBACK = {
+    "plant": "Unknown", "condition": "No information available", "healthy": False, "severity": "Unknown",
+    "description": "No detailed information is stored for this class yet.",
+    "symptoms": [], "treatment": [], "prevention": [],
+}
+
+
+def get_disease_info(class_name: str) -> dict:
+    """Return the info dict for a class name (case-insensitive), or a safe fallback."""
+    info = DISEASE_INFO.get(class_name.strip().lower(), dict(_FALLBACK))
+    return {**info, "name": class_name}
