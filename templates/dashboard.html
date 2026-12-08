@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Model Dashboard{% endblock %}
+{% block content %}
+<section class="hero"><h1>Model dashboard</h1>
+<p>Training behaviour of the models used by this app.</p></section>
+
+<section class="card">
+  <h2>Loaded models</h2>
+  {% if models %}<div class="chips">{% for m in models %}<span class="chip">{{ m }}</span>{% endfor %}</div>
+  {% else %}<p class="muted">No model files found in <code>models/</code>.</p>{% endif %}
+</section>
+
+{% if charts %}
+<div class="grid2">
+  {% for key in ['accuracy', 'loss'] %}{% if charts[key] %}
+  <section class="card"><img class="chart" src="{{ charts[key] }}" alt="{{ key }} curve"></section>
+  {% endif %}{% endfor %}
+</div>
+{% else %}
+<div class="alert warn">No <code>models/training_history.json</code> found (or it has no accuracy/loss lists), so no curves can be drawn.</div>
+{% endif %}
+{% endblock %}

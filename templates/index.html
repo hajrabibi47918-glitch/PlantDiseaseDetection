@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Upload a leaf, get a diagnosis</h1>
+  <p>Supports potato, tomato and corn leaves. The system predicts the disease, shows how confident it is, and suggests what to do next.</p>
+</section>
+
+{% if error %}<div class="alert error">⚠ {{ error }}</div>{% endif %}
+
+{% if not models %}
+  <div class="alert error">No trained model found. Copy <code>mobilenetv2_final.keras</code> and/or
+  <code>efficientnetb0_final.keras</code> into the <code>models/</code> folder and restart the app.</div>
+{% endif %}
+
+<form id="predictForm" class="card" action="{{ url_for('predict') }}" method="post" enctype="multipart/form-data">
+  <label id="dropzone" class="dropzone" for="image">
+    <input type="file" id="image" name="image" accept="image/*" required hidden>
+    <div id="dropText"><span class="big">📷</span><br><strong>Click to choose</strong> or drag &amp; drop a leaf photo<br>
+      <small>JPG, PNG, WEBP or BMP &middot; max 8 MB</small></div>
+    <img id="preview" alt="Preview" hidden>
+  </label>
+
+  <div class="row">
+    <label for="model">Model</label>
+    <select id="model" name="model" {% if not models %}disabled{% endif %}>
+      {% for m in models %}<option value="{{ m }}">{{ m }}</option>{% endfor %}
+    </select>
+    <button id="submitBtn" class="btn" type="submit" {% if not models %}disabled{% endif %}>Analyse leaf</button>
+  </div>
+  <div id="loading" class="loading" hidden><span class="spinner"></span> Analysing image… the first run loads the model and may take a few seconds.</div>
+</form>
+
+<section class="card">
+  <h2>Classes the model recognises ({{ classes|length }})</h2>
+  <div class="chips">{% for c in classes %}<span class="chip">{{ c }}</span>{% endfor %}</div>
+  <p class="muted">Tip: use a clear, well-lit photo of a single leaf. Photos of other plants, or of whole fields, will give unreliable results.</p>
+</section>
+{% endblock %}

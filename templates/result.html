@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Result - Plant Disease Detector{% endblock %}
+{% block content %}
+{% set best = primary.best %}
+<a class="back" href="{{ url_for('index') }}">← Analyse another leaf</a>
+
+<div class="grid2">
+  <section class="card">
+    <h2>Your image</h2>
+    <img class="upload" src="{{ image }}" alt="Uploaded leaf">
+  </section>
+
+  <section class="card">
+    <h2>Prediction</h2>
+    <div class="verdict {{ 'ok' if info.healthy else 'bad' }}">
+      <div class="label">{{ info.plant }} &mdash; {{ info.condition }}</div>
+      <div class="conf">{{ '%.1f'|format(best.prob*100) }}% confidence</div>
+    </div>
+    <p class="muted">Predicted class: <code>{{ best.label }}</code> &middot; Model: {{ primary.model }}
+      {% if not info.healthy %}&middot; Severity: <strong>{{ info.severity }}</strong>{% endif %}</p>
+    {% if low_confidence %}
+      <div class="alert warn">⚠ The model is not confident about this image. Try a clearer, closer photo of a single leaf, and treat this result as a guess.</div>
+    {% endif %}
+    <img class="chart" src="{{ chart }}" alt="Probability chart">
+  </section>
+</div>
+
+{% if compare_chart %}
+<section class="card">
+  <h2>Model comparison</h2>
+  <table>
+    <tr><th>Model</th><th>Top prediction</th><th>Confidence</th></tr>
+    {% for name, r in results.items() %}
+    <tr><td>{{ name }}</td><td>{{ r.best.label }}</td><td>{{ '%.1f'|format(r.best.prob*100) }}%</td></tr>
+    {% endfor %}
+  </table>
+  <img class="chart" src="{{ compare_chart }}" alt="Comparison chart">
+</section>
+{% endif %}
+
+<section class="card">
+  <h2>About this condition</h2>
+  <p>{{ info.description }}</p>
+  <div class="grid3">
+    <div><h3>Symptoms</h3><ul>{% for s in info.symptoms %}<li>{{ s }}</li>{% endfor %}</ul></div>
+    <div><h3>Treatment</h3><ul>{% for s in info.treatment %}<li>{{ s }}</li>{% endfor %}</ul></div>
+    <div><h3>Prevention</h3><ul>{% for s in info.prevention %}<li>{{ s }}</li>{% endfor %}</ul></div>
+  </div>
+  <p class="muted">General information only. Check product labels and ask your local agricultural extension office before treating a crop.</p>
+</section>
+{% endblock %}
